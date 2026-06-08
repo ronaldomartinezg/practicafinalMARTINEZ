@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SmartLib v2.0 — Diagrama de Casos de Uso</title>
+<style>
+  body { margin:0; background:#0f1117; font-family:'Courier New',monospace; }
+  svg text { font-family:'Courier New',monospace; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64B5F6"/>
+    </marker>
+    <marker id="arrw" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="none" stroke="#64B5F6" stroke-width="1"/>
+    </marker>
+    <marker id="arrd" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#80CBC4"/>
+    </marker>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1200" height="820" fill="#0f1117"/>
+  <rect x="10" y="10" width="1180" height="800" rx="12" fill="#161b27" stroke="#1e2a3a" stroke-width="1.5"/>
+
+  <!-- Título -->
+  <text x="600" y="50" text-anchor="middle" fill="#E0E0E0" font-size="18" font-weight="bold" letter-spacing="2">DIAGRAMA DE CASOS DE USO — SMARTLIB v2.0</text>
+  <line x1="200" y1="60" x2="1000" y2="60" stroke="#1e4c8a" stroke-width="1"/>
+
+  <!-- ══════════════ SISTEMA BOUNDARY ══════════════ -->
+  <rect x="280" y="80" width="760" height="680" rx="10" fill="none" stroke="#1e4c8a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="660" y="100" text-anchor="middle" fill="#64B5F6" font-size="13" font-weight="bold">«Sistema»  SmartLib v2.0 — Backend de Gestión Bibliotecaria</text>
+
+  <!-- ══════════════ ACTORES LADO IZQUIERDO ══════════════ -->
+  <!-- Bibliotecario -->
+  <g id="actor-bib" filter="url(#glow)">
+    <circle cx="90" cy="260" r="20" fill="none" stroke="#80CBC4" stroke-width="2"/>
+    <line x1="90" y1="280" x2="90" y2="340" stroke="#80CBC4" stroke-width="2"/>
+    <line x1="55" y1="310" x2="125" y2="310" stroke="#80CBC4" stroke-width="2"/>
+    <line x1="90" y1="340" x2="60" y2="380" stroke="#80CBC4" stroke-width="2"/>
+    <line x1="90" y1="340" x2="120" y2="380" stroke="#80CBC4" stroke-width="2"/>
+    <text x="90" y="400" text-anchor="middle" fill="#80CBC4" font-size="12" font-weight="bold">Bibliotecario</text>
+    <text x="90" y="415" text-anchor="middle" fill="#80CBC4" font-size="10">(Admin Backend)</text>
+  </g>
+
+  <!-- Usuario General (abstracto) -->
+  <g id="actor-usuario">
+    <ellipse cx="1100" cy="200" rx="65" ry="22" fill="#1a2535" stroke="#4A90D9" stroke-width="1.5" stroke-dasharray="5,2"/>
+    <text x="1100" y="197" text-anchor="middle" fill="#4A90D9" font-size="11" font-style="italic">«abstract»</text>
+    <text x="1100" y="212" text-anchor="middle" fill="#4A90D9" font-size="12" font-weight="bold">UsuarioGeneral</text>
+  </g>
+
+  <!-- Estudiante -->
+  <g id="actor-est">
+    <circle cx="1060" cy="380" r="18" fill="none" stroke="#7E57C2" stroke-width="2"/>
+    <line x1="1060" y1="398" x2="1060" y2="450" stroke="#7E57C2" stroke-width="2"/>
+    <line x1="1030" y1="425" x2="1090" y2="425" stroke="#7E57C2" stroke-width="2"/>
+    <line x1="1060" y1="450" x2="1035" y2="485" stroke="#7E57C2" stroke-width="2"/>
+    <line x1="1060" y1="450" x2="1085" y2="485" stroke="#7E57C2" stroke-width="2"/>
+    <text x="1060" y="503" text-anchor="middle" fill="#7E57C2" font-size="12" font-weight="bold">Estudiante</text>
+    <text x="1060" y="517" text-anchor="middle" fill="#7E57C2" font-size="10">(máx. 3 libros/7d)</text>
+  </g>
+
+  <!-- Profesor -->
+  <g id="actor-prof">
+    <circle cx="1140" cy="480" r="18" fill="none" stroke="#FF8A65" stroke-width="2"/>
+    <line x1="1140" y1="498" x2="1140" y2="550" stroke="#FF8A65" stroke-width="2"/>
+    <line x1="1110" y1="525" x2="1170" y2="525" stroke="#FF8A65" stroke-width="2"/>
+    <line x1="1140" y1="550" x2="1115" y2="585" stroke="#FF8A65" stroke-width="2"/>
+    <line x1="1140" y1="550" x2="1165" y2="585" stroke="#FF8A65" stroke-width="2"/>
+    <text x="1140" y="603" text-anchor="middle" fill="#FF8A65" font-size="12" font-weight="bold">Profesor</text>
+    <text x="1140" y="617" text-anchor="middle" fill="#FF8A65" font-size="10">(máx. 10 libros/30d)</text>
+  </g>
+
+  <!-- Herencia: Estudiante y Profesor heredan de UsuarioGeneral -->
+  <line x1="1060" y1="362" x2="1090" y2="222" stroke="#4A90D9" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrw)"/>
+  <line x1="1140" y1="462" x2="1110" y2="222" stroke="#4A90D9" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrw)"/>
+  <text x="1085" y="295" fill="#4A90D9" font-size="10" transform="rotate(-70,1085,295)">«generalización»</text>
+
+  <!-- ══════════════ CASOS DE USO ══════════════ -->
+
+  <!-- UC1: Gestionar Catálogo -->
+  <ellipse cx="520" cy="160" rx="115" ry="28" fill="#1a2535" stroke="#80CBC4" stroke-width="1.8"/>
+  <text x="520" y="155" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Gestionar Catálogo</text>
+  <text x="520" y="171" text-anchor="middle" fill="#80CBC4" font-size="10">(Registrar/Clasificar Material)</text>
+
+  <!-- UC2: Registrar Usuario -->
+  <ellipse cx="760" cy="160" rx="115" ry="28" fill="#1a2535" stroke="#80CBC4" stroke-width="1.8"/>
+  <text x="760" y="155" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Registrar Usuario</text>
+  <text x="760" y="171" text-anchor="middle" fill="#80CBC4" font-size="10">(Estudiante / Profesor)</text>
+
+  <!-- UC3: Consultar Disponibilidad -->
+  <ellipse cx="450" cy="310" rx="125" ry="28" fill="#1a2535" stroke="#4A90D9" stroke-width="1.8"/>
+  <text x="450" y="305" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Consultar Disponibilidad</text>
+  <text x="450" y="321" text-anchor="middle" fill="#4A90D9" font-size="10">del Catálogo</text>
+
+  <!-- UC4: Realizar Préstamo -->
+  <ellipse cx="700" cy="310" rx="115" ry="28" fill="#1a2535" stroke="#FFD54F" stroke-width="2"/>
+  <text x="700" y="305" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Realizar Préstamo</text>
+  <text x="700" y="321" text-anchor="middle" fill="#FFD54F" font-size="10">(Caso Principal)</text>
+
+  <!-- UC5: Aplicar Restricción por Límite -->
+  <ellipse cx="850" cy="420" rx="130" ry="28" fill="#1a2535" stroke="#EF5350" stroke-width="1.8"/>
+  <text x="850" y="415" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Aplicar Restricción</text>
+  <text x="850" y="431" text-anchor="middle" fill="#EF5350" font-size="10">por Límite de Libros</text>
+
+  <!-- UC6: Devolver Libro -->
+  <ellipse cx="520" cy="460" rx="115" ry="28" fill="#1a2535" stroke="#FFD54F" stroke-width="2"/>
+  <text x="520" y="455" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Devolver Libro</text>
+  <text x="520" y="471" text-anchor="middle" fill="#FFD54F" font-size="10">(Caso Principal)</text>
+
+  <!-- UC7: Calcular y Registrar Penalidad -->
+  <ellipse cx="690" cy="570" rx="135" ry="28" fill="#1a2535" stroke="#EF5350" stroke-width="1.8"/>
+  <text x="690" y="565" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Calcular y Registrar</text>
+  <text x="690" y="581" text-anchor="middle" fill="#EF5350" font-size="10">Penalidad por Mora</text>
+
+  <!-- UC8: Generar Reporte -->
+  <ellipse cx="450" cy="630" rx="115" ry="28" fill="#1a2535" stroke="#80CBC4" stroke-width="1.8"/>
+  <text x="450" y="625" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Generar Reporte</text>
+  <text x="450" y="641" text-anchor="middle" fill="#80CBC4" font-size="10">de Auditoría</text>
+
+  <!-- UC9: Buscar Material -->
+  <ellipse cx="700" cy="690" rx="115" ry="28" fill="#1a2535" stroke="#80CBC4" stroke-width="1.8"/>
+  <text x="700" y="685" text-anchor="middle" fill="#E0E0E0" font-size="11.5" font-weight="bold">Buscar Material</text>
+  <text x="700" y="701" text-anchor="middle" fill="#80CBC4" font-size="10">(Por título/autor/categoría)</text>
+
+  <!-- ══════════════ RELACIONES INCLUDE / EXTEND ══════════════ -->
+
+  <!-- Realizar Préstamo <<include>> Consultar Disponibilidad -->
+  <line x1="580" y1="310" x2="690" y2="310" stroke="#4A90D9" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+  <rect x="590" y="293" width="90" height="16" fill="#161b27"/>
+  <text x="635" y="304" text-anchor="middle" fill="#4A90D9" font-size="10" font-style="italic">«include»</text>
+
+  <!-- Realizar Préstamo <<extend>> Aplicar Restricción -->
+  <line x1="810" y1="325" x2="850" y2="392" stroke="#EF5350" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+  <text x="855" y="360" fill="#EF5350" font-size="10" font-style="italic">«extend»</text>
+  <text x="855" y="373" fill="#EF5350" font-size="9">[cuota excedida]</text>
+
+  <!-- Devolver Libro <<extend>> Calcular Penalidad -->
+  <line x1="575" y1="473" x2="620" y2="555" stroke="#EF5350" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr)"/>
+  <text x="570" y="520" fill="#EF5350" font-size="10" font-style="italic">«extend»</text>
+  <text x="560" y="533" fill="#EF5350" font-size="9">[retraso detectado]</text>
+
+  <!-- ══════════════ ASOCIACIONES ACTORES → CU ══════════════ -->
+
+  <!-- Bibliotecario → Gestionar Catálogo -->
+  <line x1="130" y1="280" x2="403" y2="190" stroke="#80CBC4" stroke-width="1.5" marker-end="url(#arrd)"/>
+  <!-- Bibliotecario → Registrar Usuario -->
+  <line x1="130" y1="295" x2="643" y2="185" stroke="#80CBC4" stroke-width="1.5" marker-end="url(#arrd)"/>
+  <!-- Bibliotecario → Generar Reporte -->
+  <line x1="130" y1="340" x2="334" y2="620" stroke="#80CBC4" stroke-width="1.5" marker-end="url(#arrd)"/>
+
+  <!-- Estudiante → Realizar Préstamo -->
+  <line x1="1015" y1="400" x2="815" y2="315" stroke="#7E57C2" stroke-width="1.5" marker-end="url(#arrd)"/>
+  <!-- Estudiante → Devolver Libro -->
+  <line x1="1010" y1="430" x2="635" y2="460" stroke="#7E57C2" stroke-width="1.5" marker-end="url(#arrd)"/>
+  <!-- Estudiante → Buscar Material -->
+  <line x1="1020" y1="500" x2="815" y2="685" stroke="#7E57C2" stroke-width="1.5" marker-end="url(#arrd)"/>
+
+  <!-- Profesor → Realizar Préstamo -->
+  <line x1="1095" y1="490" x2="815" y2="325" stroke="#FF8A65" stroke-width="1.5" marker-end="url(#arrd)"/>
+  <!-- Profesor → Devolver Libro -->
+  <line x1="1095" y1="500" x2="635" y2="470" stroke="#FF8A65" stroke-width="1.5" marker-end="url(#arrd)"/>
+
+  <!-- ══════════════ LEYENDA ══════════════ -->
+  <rect x="30" y="650" width="200" height="130" rx="6" fill="#161b27" stroke="#1e2a3a" stroke-width="1"/>
+  <text x="130" y="668" text-anchor="middle" fill="#E0E0E0" font-size="11" font-weight="bold">LEYENDA</text>
+  <line x1="45" y1="680" x2="90" y2="680" stroke="#4A90D9" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="100" y="683" fill="#4A90D9" font-size="10">«include»</text>
+  <line x1="45" y1="698" x2="90" y2="698" stroke="#EF5350" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="100" y="701" fill="#EF5350" font-size="10">«extend»</text>
+  <line x1="45" y1="716" x2="90" y2="716" stroke="#80CBC4" stroke-width="1.5" marker-end="url(#arrd)"/>
+  <text x="100" y="719" fill="#80CBC4" font-size="10">Asociación</text>
+  <line x1="45" y1="734" x2="90" y2="734" stroke="#4A90D9" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrw)"/>
+  <text x="100" y="737" fill="#4A90D9" font-size="10">«generalización»</text>
+  <ellipse cx="60" cy="754" rx="25" ry="11" fill="#1a2535" stroke="#FFD54F" stroke-width="1.5"/>
+  <text x="100" y="757" fill="#FFD54F" font-size="10">Caso de Uso Principal</text>
+  <ellipse cx="60" cy="772" rx="25" ry="11" fill="#1a2535" stroke="#EF5350" stroke-width="1.5"/>
+  <text x="100" y="775" fill="#EF5350" font-size="10">Caso de Uso Condicional</text>
+</svg>
+</body>
+</html>
